@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Wedding Thank You — Kansas City Getaway Catalog</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: {
+              50: '#FFFDF9',
+              100: '#FAF6EF',
+              200: '#F1E9DC',
+              300: '#E3D7C4',
+              400: '#D0BFA4',
+            },
+            charcoal: {
+              800: '#352E30',
+              900: '#211B1D',
+            },
+            mutedslate: '#5E5654',
+            burgundy: {
+              50: '#FBF2F4',
+              100: '#F4DFE4',
+              600: '#6B1D2F',
+              700: '#531523',
+              800: '#3D0F19',
+            },
+            gold: {
+              50: '#FCF7EC',
+              100: '#F6EBD3',
+              400: '#D8B464',
+              500: '#C9A24B',
+              600: '#B8860B',
+              700: '#8F6608',
+            },
+            forest: {
+              50: '#EEF3F2',
+              100: '#D9E4E2',
+              600: '#244541',
+              700: '#1A3431',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hide scrollbars on horizontal filter rails */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Warm linen-and-gold stationery backdrop texture */
+    .linen-stationery {
+      background-color: #FAF6EF;
+      background-image:
+        radial-gradient(rgba(201, 162, 75, 0.11) 1px, transparent 0),
+        radial-gradient(rgba(107, 29, 47, 0.045) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 253, 249, 0.7) 0%, rgba(241, 233, 220, 0.45) 100%);
+      background-size: 30px 30px, 16px 16px, 100% 100%;
+      background-position: 0 0, 15px 15px, 0 0;
+    }
+
+    .card-hover {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ============================================================
+       3D WEDDING THANK-YOU ENVELOPE ANIMATION
+    ============================================================ */
+    .envelope-stage {
+      perspective: 1450px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 550px);
+      height: min(64vw, 365px);
+      min-height: 275px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    /* Cream / Ivory Paper Body */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #FBF7EF 0%, #EFE5D3 100%);
+      border-radius: 14px;
+      box-shadow:
+        0 26px 62px -14px rgba(33, 27, 29, 0.28),
+        0 10px 26px -6px rgba(107, 29, 47, 0.18),
+        inset 0 0 0 1px rgba(201, 162, 75, 0.52);
+      z-index: 1;
+    }
+
+    /* Inner Botanical & Gold-Speckled Envelope Liner */
+    .envelope-liner {
+      position: absolute;
+      inset: 8px;
+      border-radius: 10px;
+      background-color: #6B1D2F;
+      background-image:
+        radial-gradient(circle at 18% 24%, rgba(216, 180, 100, 0.32) 2px, transparent 3.5px),
+        radial-gradient(circle at 82% 30%, rgba(216, 180, 100, 0.28) 2.5px, transparent 4px),
+        radial-gradient(circle at 48% 68%, rgba(216, 180, 100, 0.25) 2px, transparent 3.5px),
+        radial-gradient(circle at 30% 80%, rgba(255, 253, 249, 0.16) 1.5px, transparent 3px),
+        radial-gradient(circle at 72% 76%, rgba(255, 253, 249, 0.16) 1.5px, transparent 3px),
+        repeating-linear-gradient(
+          45deg,
+          rgba(201, 162, 75, 0.09) 0px,
+          rgba(201, 162, 75, 0.09) 1px,
+          transparent 1px,
+          transparent 15px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(201, 162, 75, 0.09) 0px,
+          rgba(201, 162, 75, 0.09) 1px,
+          transparent 1px,
+          transparent 15px
+        );
+      border: 1px solid rgba(216, 180, 100, 0.5);
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* Folded Pocket Flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, #FFFDF9 0%, #F1E7D6 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      filter: drop-shadow(2px 0 4px rgba(33, 27, 29, 0.08));
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(248deg, #FFFDF9 0%, #F1E7D6 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      filter: drop-shadow(-2px 0 4px rgba(33, 27, 29, 0.08));
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #FFFDF9 0%, #F5EDE0 84%, #EAE0CE 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      filter: drop-shadow(0 -3px 6px rgba(33, 27, 29, 0.1));
+    }
+
+    /* Antique Gold Hairline Border Frame */
+    .envelope-gold-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 134, 11, 0.45);
+      border-radius: 9px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Top Triangular Flap with 3D Flip */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .envelope-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F4EBDC 82%, #E7DBC6 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 5px 8px rgba(33, 27, 29, 0.14));
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Embossed Burgundy & Gold Wax Seal with Breathing Pulse */
+    @keyframes sealBreath {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow:
+          0 10px 24px rgba(107, 29, 47, 0.45),
+          0 0 0 0 rgba(201, 162, 75, 0.6),
+          inset 0 2px 5px rgba(255, 255, 255, 0.3),
+          inset 0 -3px 6px rgba(35, 8, 14, 0.58);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.045);
+        box-shadow:
+          0 13px 28px rgba(107, 29, 47, 0.55),
+          0 0 0 12px rgba(201, 162, 75, 0),
+          inset 0 2px 5px rgba(255, 255, 255, 0.3),
+          inset 0 -3px 6px rgba(35, 8, 14, 0.58);
+      }
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #8F2B42 0%, #6B1D2F 56%, #4A111E 100%);
+      border: 3px solid #C9A24B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      animation: sealBreath 2.5s infinite ease-in-out;
+      transition: opacity 0.35s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(216, 180, 100, 0.78);
+    }
+
+    .wax-seal:hover {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .wax-seal:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .envelope-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      pointer-events: none;
+    }
+
+    /* Gold Sparkle Particles */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 9999px;
+      z-index: 60;
+      animation: sparkleBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.25) rotate(180deg);
+      }
+    }
+
+    /* Rising Preview Sheet Inside Pocket */
+    .envelope-letter-preview {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 82%;
+      background: #FFFDF9;
+      border: 1px solid #DFD4C0;
+      border-radius: 10px;
+      z-index: 3;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(33, 27, 29, 0.08);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+    }
+
+    .envelope-open .envelope-letter-preview {
+      transform: translateY(-50%);
+    }
+
+    /* Expanded Heirloom Letter Reveal */
+    .letter-card-enter {
+      animation: letterReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body class="linen-stationery text-charcoal-900 font-sans antialiased selection:bg-burgundy-600 selection:text-white">
+
+  <!-- =====================================================================
+       FULL-SCREEN 3D WEDDING THANK-YOU ENVELOPE INTRO OVERLAY
+  ====================================================================== -->
+  <div
+    id="envelopeOverlay"
+    class="fixed inset-0 z-50 linen-stationery overflow-y-auto flex flex-col justify-between transition-opacity duration-500"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Wedding Thank You Letter"
+  >
+    <!-- Subtle Botanical Corner Watermarks -->
+    <svg class="fixed top-0 left-0 w-56 h-56 text-gold-500/15 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <path d="M10 190C10 95 75 30 190 10" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M40 160C55 110 95 70 155 45" stroke="currentColor" stroke-width="1"/>
+      <ellipse cx="78" cy="82" rx="18" ry="7" transform="rotate(-38 78 82)" stroke="currentColor" stroke-width="1"/>
+      <ellipse cx="115" cy="54" rx="18" ry="7" transform="rotate(-24 115 54)" stroke="currentColor" stroke-width="1"/>
+      <ellipse cx="52" cy="118" rx="16" ry="6" transform="rotate(-52 52 118)" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <svg class="fixed bottom-0 right-0 w-56 h-56 text-burgundy-600/10 rotate-180 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <path d="M10 190C10 95 75 30 190 10" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M40 160C55 110 95 70 155 45" stroke="currentColor" stroke-width="1"/>
+      <ellipse cx="78" cy="82" rx="18" ry="7" transform="rotate(-38 78 82)" stroke="currentColor" stroke-width="1"/>
+      <ellipse cx="115" cy="54" rx="18" ry="7" transform="rotate(-24 115 54)" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <!-- Top Bar with Skip Link -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto px-5 pt-5 flex items-center justify-between">
+      <span class="text-xs font-semibold uppercase tracking-[0.22em] text-burgundy-600/85">
+        Kansas City • Anytime Getaway
+      </span>
+      <button
+        type="button"
+        onclick="skipEnvelopeIntro()"
+        class="text-xs font-semibold text-mutedslate hover:text-burgundy-600 underline underline-offset-4 px-2.5 py-1.5 rounded-lg transition"
+      >
+        Skip to catalog →
+      </button>
+    </div>
+
+    <!-- Center Stage -->
+    <div class="relative z-10 flex-1 flex items-center justify-center px-4 py-6">
+
+      <!-- STAGE 1 & 2: 3D ENVELOPE -->
+      <div id="envelopeStageContainer" class="w-full max-w-xl text-center envelope-stage">
+        <p class="text-xs font-bold uppercase tracking-[0.26em] text-gold-600 mb-4">
+          WITH DEEPEST GRATITUDE
+        </p>
+
+        <!-- Interactive 3D Envelope -->
+        <div
+          id="weddingEnvelope"
+          onclick="openWeddingEnvelope()"
+          class="envelope-wrapper cursor-pointer select-none"
+          role="button"
+          tabindex="0"
+          aria-label="Tap the wax seal to open your letter"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWeddingEnvelope();}"
+        >
+          <!-- Envelope Back & Botanical Gold Liner -->
+          <div class="envelope-back"></div>
+          <div class="envelope-liner"></div>
+
+          <!-- Rising Preview Sheet Inside Pocket -->
+          <div class="envelope-letter-preview flex flex-col items-center justify-start pt-4 text-center">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-600">December 13, 2026</span>
+            <p class="font-display text-xl sm:text-2xl font-bold text-charcoal-900 mt-1">Dearest Mom &amp; Dad,</p>
+            <div class="w-12 h-px bg-gold-500/70 my-2"></div>
+            <p class="text-xs text-mutedslate max-w-xs">A curated Kansas City getaway, whenever the timing feels right.</p>
+          </div>
+
+          <!-- Folded Pocket Triangles -->
+          <div class="envelope-pocket">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+          </div>
+
+          <!-- Gold Hairline Trim -->
+          <div class="envelope-gold-frame"></div>
+
+          <!-- Vintage Postmark Stamp (Top-Right of Envelope Front) -->
+          <div id="envelopePostmark" class="absolute top-4 right-4 sm:top-5 sm:right-5 z-5 pointer-events-none transition-opacity duration-300">
+            <div class="border border-burgundy-600/50 bg-ivory-50/90 px-2.5 py-1.5 rounded-md rotate-2 shadow-2xs text-right">
+              <div class="text-[9px] font-bold tracking-[0.14em] text-burgundy-600 uppercase leading-tight">
+                KANSAS CITY • ANYTIME
+              </div>
+              <div class="text-[8px] font-semibold tracking-[0.16em] text-gold-700 uppercase leading-tight mt-0.5">
+                12 • 13 • 2026
+              </div>
+            </div>
+          </div>
+
+          <!-- Front Envelope Calligraphy / Serif Address -->
+          <div id="envelopeFrontText" class="absolute bottom-5 sm:bottom-7 inset-x-4 z-5 pointer-events-none text-center transition-opacity duration-300">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900 tracking-tight">
+              To Mom &amp; Dad
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-burgundy-600 mt-0.5">
+              A Kansas City Getaway, On Us
+            </p>
+          </div>
+
+          <!-- Top Triangular Folding Flap -->
+          <div class="envelope-flap">
+            <div class="envelope-flap-shape"></div>
+          </div>
+
+          <!-- Embossed Burgundy & Gold Wax Seal -->
+          <button
+            id="waxSealBtn"
+            type="button"
+            class="wax-seal focus:outline-none"
+            aria-label="Break wax seal to open your letter"
+          >
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold-100 drop-shadow-xs">
+              R ♥ E
+            </span>
+          </button>
+        </div>
+
+        <!-- Caption Below Envelope -->
+        <p id="envelopeCaption" class="mt-6 text-xs sm:text-sm font-medium text-mutedslate flex items-center justify-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-gold-500 animate-ping"></span>
+          <span>Tap the wax seal to open your letter</span>
+        </p>
+      </div>
+
+      <!-- STAGE 3: EXPANDED HEIRLOOM THANK-YOU LETTER CARD -->
+      <div
+        id="thankYouLetterCard"
+        class="hidden w-full max-w-2xl bg-ivory-50 border border-ivory-300 rounded-2xl shadow-2xl p-6 sm:p-10 relative overflow-hidden"
+      >
+        <!-- Decorative Double Gold & Burgundy Border Frame -->
+        <div class="absolute inset-3 border border-gold-500/45 rounded-xl pointer-events-none"></div>
+        <div class="absolute inset-4 border border-burgundy-600/15 rounded-lg pointer-events-none"></div>
+
+        <div class="relative z-10 text-center space-y-5 px-2 sm:px-6 py-2">
+          <!-- Monogram Crest -->
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-burgundy-50 border border-gold-500/60 text-burgundy-600 font-serif text-lg font-bold shadow-2xs">
+            R♥E
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-600 mb-1.5">
+              DECEMBER 13, 2026
+            </p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-charcoal-900 tracking-tight">
+              Dearest Mom &amp; Dad,
+            </h1>
+          </div>
+
+          <div class="w-16 h-px bg-gold-500/75 mx-auto"></div>
+
+          <!-- Distinct Heartfelt Letter Paragraphs -->
+          <div class="space-y-4 text-sm sm:text-base text-charcoal-800 leading-relaxed sm:leading-loose text-left">
+            <p>
+              As we celebrate the start of our marriage, our hearts are overflowing with gratitude for everything you have poured into our lives. Thank you for your endless love, wisdom, and unwavering support—not just throughout this wedding season, but every step of the way that brought us here.
+            </p>
+            <p>
+              To say thank you, we put together a curated Kansas City experience catalog just for the two of you—whenever the timing feels right. Whether you want to taste your way through the Crossroads on a guided food tour (our personal top pick!), try your hand at glassblowing, catch live jazz, or explore the city at your own pace, pick whatever excites you most and we will handle the rest.
+            </p>
+          </div>
+
+          <!-- Sign-Off & Signature -->
+          <div class="pt-2">
+            <p class="font-serif italic text-xl sm:text-2xl text-burgundy-600">
+              Forever grateful &amp; loving you always,
+            </p>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">
+              Ryan &amp; Emily
+            </p>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <div class="pt-3">
+            <button
+              type="button"
+              onclick="enterCatalogFromLetter()"
+              class="inline-flex items-center justify-center gap-2.5 bg-burgundy-600 hover:bg-burgundy-700 text-white border border-gold-500/40 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-md hover:shadow-lg transition active:scale-95"
+            >
+              <span>Explore Your Kansas City Catalog</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Subtle Flourish -->
+    <div class="relative z-10 w-full text-center pb-5 text-[11px] text-mutedslate/85">
+      Crafted with love for Mom &amp; Dad • Anytime Kansas City Getaway
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN INTERACTIVE KANSAS CITY CATALOG APPLICATION
+  ====================================================================== -->
+  <div id="mainCatalogApp">
+    <!-- Sticky Top Editorial Header -->
+    <header class="sticky top-0 z-30 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-300 shadow-2xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <!-- Title & Subtitle -->
+          <div class="flex items-start sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-burgundy-600 mb-1">
+                <span class="bg-burgundy-50 border border-burgundy-600/20 px-2.5 py-0.5 rounded-full">Wedding Thank-You Gift</span>
+                <span class="text-ivory-400">•</span>
+                <span class="text-forest-600">Flexible Dates • Whenever You're Ready</span>
+              </div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900 tracking-tight leading-tight">
+                Kansas City Getaway Catalog
+              </h1>
+              <p class="text-xs sm:text-sm text-mutedslate mt-0.5">
+                Curated for Mom &amp; Dad by Ryan &amp; Emily • Pick your favorites &amp; we'll plan the rest
+              </p>
+            </div>
+
+            <!-- Mobile Action Buttons -->
+            <div class="flex lg:hidden items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="replayEnvelopeIntro()"
+                class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 border border-ivory-300 text-burgundy-600 transition"
+                title="Replay Envelope"
+                aria-label="Replay Envelope"
+              >
+                ✉️
+              </button>
+              <button
+                type="button"
+                onclick="toggleWishlistDrawer(true)"
+                class="inline-flex items-center gap-1.5 bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-2xs transition active:scale-95"
+              >
+                <span>Our KC Wishlist</span>
+                <span id="mobileWishlistBadge" class="bg-gold-500 text-charcoal-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Search + Desktop Replay Envelope + Desktop Wishlist Button -->
+          <div class="flex items-center gap-2.5 w-full lg:w-auto">
+            <div class="relative flex-1 lg:w-72">
+              <svg class="w-4 h-4 text-mutedslate absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search food tours, glassblowing, jazz..."
+                class="w-full pl-10 pr-9 py-2.5 bg-white border border-ivory-300 rounded-xl text-sm text-charcoal-900 placeholder-mutedslate/70 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25 focus:border-burgundy-600 transition"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                onclick="clearSearch()"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mutedslate hover:text-charcoal-900 p-1"
+                title="Clear search"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="replayEnvelopeIntro()"
+              class="hidden lg:inline-flex items-center gap-1.5 bg-ivory-100 hover:bg-ivory-200 border border-ivory-300 text-charcoal-900 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition shrink-0"
+            >
+              <span>✉️ Replay Envelope</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="toggleWishlistDrawer(true)"
+              class="hidden lg:inline-flex items-center gap-2 bg-burgundy-600 hover:bg-burgundy-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xs transition active:scale-95 shrink-0"
+            >
+              <span>Our KC Wishlist</span>
+              <span id="desktopWishlistBadge" class="bg-gold-500 text-charcoal-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <nav id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3.5 pb-1" aria-label="Experience categories">
+          <!-- Populated by JS -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- Filter Bar: Flexible Timing + Neighborhood/Area + Quick Vibe Tags -->
+      <section class="bg-ivory-50/90 border border-ivory-300 rounded-2xl p-4 sm:p-5 mb-6 shadow-2xs space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+          <!-- Flexible Timing / Pace Dropdown -->
+          <div class="lg:col-span-3">
+            <label for="timingDropdown" class="block text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1.5">
+              Timing &amp; Pace
+            </label>
+            <select
+              id="timingDropdown"
+              class="w-full bg-white border border-ivory-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25 focus:border-burgundy-600"
+            >
+              <option value="All Timings">All Timings</option>
+              <option value="Daytime / Afternoon">Daytime / Afternoon</option>
+              <option value="Evening Out">Evening Out</option>
+              <option value="Half-Day Experience">Half-Day Experience</option>
+              <option value="Year-Round Indoor">Year-Round Indoor</option>
+            </select>
+          </div>
+
+          <!-- Neighborhood / Area Dropdown -->
+          <div class="lg:col-span-3">
+            <label for="areaDropdown" class="block text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1.5">
+              KC Neighborhood / Area
+            </label>
+            <select
+              id="areaDropdown"
+              class="w-full bg-white border border-ivory-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25 focus:border-burgundy-600"
+            >
+              <option value="All Areas">All Areas</option>
+              <option value="Crossroads & Downtown">Crossroads &amp; Downtown</option>
+              <option value="River Market">River Market</option>
+              <option value="Country Club Plaza & Midtown">Country Club Plaza &amp; Midtown</option>
+              <option value="18th & Vine">18th &amp; Vine</option>
+              <option value="Overland Park & Leawood">Overland Park &amp; Leawood</option>
+            </select>
+          </div>
+
+          <!-- Quick Vibe Chips -->
+          <div class="md:col-span-2 lg:col-span-6">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-mutedslate mb-1.5">
+              Quick Vibe Tags
+            </span>
+            <div id="quickVibeContainer" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Status & Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-ivory-200 text-xs text-mutedslate">
+          <p id="resultsCountText" class="font-medium">Showing all 24 Kansas City experiences</p>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            onclick="resetAllFilters()"
+            class="hidden text-burgundy-600 hover:text-burgundy-700 font-semibold underline underline-offset-2"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- Catalog Cards Grid -->
+      <section id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="hidden text-center py-16 px-4 bg-ivory-50 border border-ivory-300 rounded-2xl">
+        <div class="w-12 h-12 rounded-full bg-ivory-200 text-burgundy-600 flex items-center justify-center mx-auto mb-3 font-serif text-xl font-bold">
+          R♥E
+        </div>
+        <h3 class="font-display text-2xl font-bold text-charcoal-900 mb-1">No matching experiences found</h3>
+        <p class="text-sm text-mutedslate max-w-md mx-auto mb-4">
+          Try clearing a timing, neighborhood, or vibe filter to view the full Kansas City catalog.
+        </p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="inline-flex items-center gap-2 bg-burgundy-600 hover:bg-burgundy-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition"
+        >
+          Show All 24 Experiences
+        </button>
+      </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-ivory-300 text-xs text-mutedslate flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>Forever grateful &amp; loving you always — Ryan &amp; Emily • Kansas City Getaway Catalog</p>
+      <button type="button" onclick="replayEnvelopeIntro()" class="text-burgundy-600 hover:underline font-semibold">
+        ✉️ Replay Envelope
+      </button>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       EXPERIENCE DETAIL MODAL
+  ====================================================================== -->
+  <div
+    id="detailModal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-xs transition-opacity" onclick="closeDetailModal()"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-2xl bg-ivory-100 border border-ivory-300 rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="bg-ivory-50 px-6 py-5 border-b border-ivory-300 flex items-start justify-between gap-4">
+          <div>
+            <div id="modalTopPickBanner" class="hidden inline-flex items-center gap-1.5 bg-gradient-to-r from-gold-600 to-gold-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-2 shadow-2xs">
+              <span>★ Ryan &amp; Emily's Top Pick</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+              <span id="modalAreaBadge" class="text-xs font-medium text-mutedslate bg-ivory-200 px-2.5 py-0.5 rounded-full"></span>
+              <span id="modalDurationBadge" class="text-xs font-semibold text-charcoal-800 bg-ivory-200 px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <h2 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-charcoal-900 leading-snug"></h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeDetailModal()"
+            class="p-2 rounded-xl text-mutedslate hover:text-charcoal-900 hover:bg-ivory-200 transition"
+            aria-label="Close modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+          <p id="modalFullDescription" class="text-sm sm:text-base text-charcoal-800 leading-relaxed"></p>
+
+          <!-- Best Timing & Location Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-ivory-50 border border-ivory-300 rounded-xl p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-burgundy-600 mb-1">Best Timing &amp; Pace</div>
+              <p id="modalTimingInfo" class="text-sm text-charcoal-800 font-medium"></p>
+            </div>
+            <div class="bg-ivory-50 border border-ivory-300 rounded-xl p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-forest-600 mb-1">Neighborhood &amp; Address</div>
+              <p id="modalLocation" class="text-sm text-charcoal-800 font-medium"></p>
+              <a
+                id="modalWebsiteLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-burgundy-600 hover:text-burgundy-700 underline underline-offset-2 mt-2"
+              >
+                <span>Visit Official Venue Website</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="bg-ivory-50 border border-ivory-300 rounded-xl p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-forest-600 mb-2">Experience Highlights</div>
+            <ul id="modalHighlights" class="space-y-1.5 text-sm text-charcoal-800 list-disc list-inside"></ul>
+          </div>
+
+          <!-- Insider Tips for Two -->
+          <div class="bg-gold-50 border border-gold-500/35 rounded-xl p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-gold-700 mb-1">Insider Tips for Two</div>
+            <p id="modalTips" class="text-sm text-charcoal-800 leading-relaxed"></p>
+          </div>
+
+          <!-- Vibe Chips -->
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="bg-ivory-50 px-6 py-4 border-t border-ivory-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label for="modalSlotSelect" class="text-xs font-semibold text-mutedslate whitespace-nowrap">Trip Slot:</label>
+            <select
+              id="modalSlotSelect"
+              onchange="handleModalSlotChange()"
+              class="bg-white border border-ivory-300 rounded-xl px-3 py-2 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25"
+            >
+              <option value="Anytime / Flexible">Anytime / Flexible</option>
+              <option value="Day 1 — Arrival & Evening">Day 1 — Arrival &amp; Evening</option>
+              <option value="Day 2 — Full KC Adventure">Day 2 — Full KC Adventure</option>
+              <option value="Day 3 — Morning & Farewell">Day 3 — Morning &amp; Farewell</option>
+            </select>
+          </div>
+
+          <button
+            id="modalSaveBtn"
+            type="button"
+            onclick="toggleWishlistFromModal()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition"
+          >
+            <!-- Populated dynamically -->
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PERSISTENT WISHLIST DRAWER ("OUR KC WISHLIST")
+  ====================================================================== -->
+  <div
+    id="wishlistDrawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+  >
+    <div class="fixed inset-0 bg-charcoal-900/60 backdrop-blur-xs transition-opacity" onclick="toggleWishlistDrawer(false)"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-ivory-100 shadow-2xl border-l border-ivory-300 flex flex-col h-full">
+        <!-- Drawer Header -->
+        <div class="bg-ivory-50 px-6 py-5 border-b border-ivory-300 flex items-center justify-between">
+          <div>
+            <h2 id="drawerTitle" class="font-display text-2xl font-bold text-charcoal-900">Our KC Wishlist</h2>
+            <p class="text-xs text-mutedslate mt-0.5">Save your favorites &amp; send your list back to Ryan &amp; Emily</p>
+          </div>
+          <button
+            type="button"
+            onclick="toggleWishlistDrawer(false)"
+            class="p-2 rounded-xl text-mutedslate hover:text-charcoal-900 hover:bg-ivory-200 transition"
+            aria-label="Close Our KC Wishlist"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div id="wishlistContent" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="bg-ivory-50 p-5 border-t border-ivory-300 space-y-2.5">
+          <button
+            id="copyWishlistBtn"
+            type="button"
+            onclick="copyWishlistToClipboard()"
+            class="w-full inline-flex items-center justify-center gap-2 bg-burgundy-600 hover:bg-burgundy-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-xl shadow-xs transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Wishlist to Share</span>
+          </button>
+
+          <div class="flex items-center justify-between pt-1">
+            <span id="drawerCountLabel" class="text-xs font-medium text-mutedslate">0 experiences saved</span>
+            <button
+              id="clearWishlistBtn"
+              type="button"
+              onclick="requestClearWishlist()"
+              class="text-xs font-semibold text-burgundy-600 hover:text-burgundy-700 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Clear Wishlist
+            </button>
+          </div>
+
+          <!-- Inline confirmation bar -->
+          <div id="clearConfirmBar" class="hidden bg-burgundy-50 border border-burgundy-600/20 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-burgundy-700">Clear all saved picks?</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="cancelClearWishlist()" class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 text-charcoal-800 font-semibold">Cancel</button>
+              <button type="button" onclick="confirmClearWishlist()" class="px-2.5 py-1 rounded-lg bg-burgundy-600 text-white font-semibold">Yes, Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal-900 text-ivory-50 text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 transition-all"
+    role="status"
+  >
+    <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+    <span id="toastMessage">Added to Our KC Wishlist!</span>
+  </div>
+
+  <script>
+    /**
+     * 24 curated Kansas City metro experiences for Mom & Dad (flexible anytime scheduling).
+     * Strictly zero dollar signs or pricing references anywhere in the dataset or UI.
+     */
+    const EXPERIENCES = [
+      // 1. Food & Culinary Tours (4) — Featured Top Pick First
+      {
+        id: 1,
+        featuredTopPick: true,
+        title: "Taste of Kansas City Food Tours — Crossroads Arts District",
+        category: "Food & Culinary Tours",
+        area: "Crossroads & Downtown",
+        neighborhood: "Crossroads Arts District",
+        duration: "~3 Hours",
+        timings: ["Daytime / Afternoon", "Half-Day Experience"],
+        timingLabel: "Daytime / Afternoon • ~3-Hour Guided Walk",
+        summary: "Our personal top recommendation! A ~3-hour guided walking culinary tour through 5 local Crossroads eateries paired with KC history and vibrant street murals.",
+        fullDescription: "Explore the creative heart of Kansas City on a ~3-hour guided walking culinary tour through the Crossroads Arts District. You'll sample signature dishes across 5 locally owned eateries—from artisan bites and craft specialties to sweet finishes—while your guide shares stories behind the neighborhood's architecture, Prohibition-era lore, and colorful street murals.",
+        highlights: [
+          "Tastings at 5 distinct, locally owned Crossroads eateries (plenty for a full meal)",
+          "Guided storytelling covering Kansas City history, jazz roots, and vibrant street murals",
+          "Easy-paced walking route designed for relaxing and savoring together"
+        ],
+        address: "Crossroads Arts District (Southwest Blvd & Baltimore Ave), Kansas City, MO 64108",
+        website: "https://tasteofkansascityfoodtours.com/",
+        tags: ["★ Our Top Pick", "Advance Booking"],
+        tips: "Come hungry and wear comfortable walking shoes—the 5 tastings easily add up to a full lunch, and we can book a morning or early afternoon tour whenever you choose your dates."
+      },
+      {
+        id: 2,
+        featuredTopPick: false,
+        title: "KC BBQ & Burnt Ends Tasting Tour",
+        category: "Food & Culinary Tours",
+        area: "Crossroads & Downtown",
+        neighborhood: "Downtown, Crossroads & 18th & Vine",
+        duration: "3–3.5 Hours",
+        timings: ["Daytime / Afternoon", "Half-Day Experience"],
+        timingLabel: "Daytime / Afternoon • Guided Tasting Tour",
+        summary: "Sample Kansas City's world-famous hickory-smoked burnt ends, ribs, and house sauces across iconic smokehouses without waiting in long lines.",
+        fullDescription: "Experience the culinary tradition that put Kansas City on the map. Visit multiple legendary and modern KC smokehouses in a single outing to compare pitmasters' signature burnt ends, slow-smoked brisket, ribs, and classic sides while learning how KC barbecue evolved.",
+        highlights: [
+          "Compare burnt ends and pit-smoked specialties across multiple celebrated KC BBQ joints",
+          "Skip-the-line group seating and behind-the-scenes pitmaster stories",
+          "Covers classic landmarks near Downtown and the 18th & Vine district"
+        ],
+        address: "Central Kansas City, MO (Multiple Historic Smokehouse Stops)",
+        website: "https://www.visitkc.com/visitors/things-do/food-drink/barbecue",
+        tags: ["Advance Booking"],
+        tips: "A fantastic way to taste three or four famous KC barbecue spots in one afternoon without having to choose just one."
+      },
+      {
+        id: 3,
+        featuredTopPick: false,
+        title: "The Roasterie Coffee Factory & DC-3 Plane Tour",
+        category: "Food & Culinary Tours",
+        area: "Crossroads & Downtown",
+        neighborhood: "Westside / Crossroads Edge",
+        duration: "60–75 Minutes",
+        timings: ["Daytime / Afternoon", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • Indoor Factory Tour",
+        summary: "Step inside Kansas City's iconic air-roasting coffee factory beneath a real 1940s DC-3 airplane perched on the roof, complete with guided tastings.",
+        fullDescription: "Famous across Kansas City for the vintage 1940s Douglas DC-3 airplane mounted atop its building, The Roasterie offers guided behind-the-scenes factory tours walking through green bean sourcing, hot-air roasting, blending, and a guided coffee cupping tasting.",
+        highlights: [
+          "Guided tour of the air-roasting production floor and cupping room",
+          "Freshly brewed specialty coffee tasting included during the tour",
+          "Iconic photo stop beneath the vintage DC-3 airplane on the roof"
+        ],
+        address: "1204 W 27th St, Kansas City, MO 64108",
+        website: "https://theroasterie.com/",
+        tags: ["Indoor", "Advance Booking"],
+        tips: "Morning tours fill up nicely and pair well with a stroll into the nearby Crossroads Arts District right afterward."
+      },
+      {
+        id: 4,
+        featuredTopPick: false,
+        title: "City Market & KC Streetcar Foodie Crawl",
+        category: "Food & Culinary Tours",
+        area: "River Market",
+        neighborhood: "River Market",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Half-Day Experience"],
+        timingLabel: "Daytime / Afternoon • Self-Paced Market & Streetcar",
+        summary: "Wander historic City Market's open-air stalls, spice merchants, and global bakeries before hopping the fare-free KC Streetcar southward.",
+        fullDescription: "Operating since 1857, Kansas City's historic City Market anchors the River Market neighborhood with bustling produce stalls, specialty spice and olive oil shops, Vietnamese cafes, Italian bakeries, and the northern terminus of the fare-free KC Streetcar.",
+        highlights: [
+          "Explore one of the Midwest's largest and oldest public farmers markets",
+          "Sample global street food, fresh pastries, spices, and local goods",
+          "Step right outside onto the fare-free KC Streetcar to ride through Downtown"
+        ],
+        address: "20 E 5th St, Kansas City, MO 64106",
+        website: "https://thecitymarketkc.org/",
+        tags: [],
+        tips: "Saturday and Sunday mornings feature the lively outdoor farmers market pavilions, while weekday afternoons are quieter for browsing specialty shops."
+      },
+
+      // 2. Hands-On Classes & Makers (4)
+      {
+        id: 5,
+        featuredTopPick: false,
+        title: "Belger Glass Annex — Make-Your-Own Glassblowing",
+        category: "Hands-On Classes & Makers",
+        area: "Crossroads & Downtown",
+        neighborhood: "East Crossroads",
+        duration: "1.5–2 Hours",
+        timings: ["Daytime / Afternoon", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • Private Studio Session",
+        summary: "Work one-on-one with a master glassblower in the East Crossroads to gather, color, and shape your own hand-blown tumbler, bowl, or ornament.",
+        fullDescription: "Inside a sleek contemporary hot shop in the East Crossroads, Belger Glass Annex offers beginner-friendly private 'Make Your Own' glassblowing sessions where an instructor guides each of you step-by-step at the furnace to craft a one-of-a-kind glass keepsake.",
+        highlights: [
+          "Hands-on furnace glassblowing guided one-on-one by resident glass artists",
+          "Choose your colors and shape a drinking glass, paperweight, or seasonal piece",
+          "Connected to the Belger Crane Yard ceramic studios and gallery"
+        ],
+        address: "1219 E 19th St, Kansas City, MO 64108",
+        website: "https://belgerarts.org/glass-annex",
+        tags: ["Indoor", "Hands-On", "Advance Booking"],
+        tips: "Glass pieces anneal overnight in the kiln—if you head home the next morning, the studio can ship your finished pieces directly to your doorstep."
+      },
+      {
+        id: 6,
+        featuredTopPick: false,
+        title: "Belger Crane Yard Studios — Pottery Wheel & Clay",
+        category: "Hands-On Classes & Makers",
+        area: "Crossroads & Downtown",
+        neighborhood: "East Crossroads",
+        duration: "2 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Hands-On Clay Workshop",
+        summary: "Try your hand at the pottery wheel or hand-building clay bowls and mugs in a welcoming, sunlit ceramic arts studio.",
+        fullDescription: "Located right across the courtyard from the Glass Annex, Belger Crane Yard Studios hosts 'Try It' pottery wheel and clay workshops designed for complete beginners to throw and glaze custom ceramic pieces together.",
+        highlights: [
+          "Beginner-paced instruction on electric pottery wheels or hand-building tables",
+          "Includes clay, tools, glaze selection, and kiln firing",
+          "Inspiring gallery space showcasing national ceramic artists"
+        ],
+        address: "2011 Tracy Ave, Kansas City, MO 64108",
+        website: "https://belgerarts.org/crane-yard-studios",
+        tags: ["Indoor", "Hands-On", "Advance Booking"],
+        tips: "Wear comfortable clothes you don't mind getting a little clay on—aprons and all studio tools are provided."
+      },
+      {
+        id: 7,
+        featuredTopPick: false,
+        title: "Taste Buds Kitchen — Chef-Led Cooking & Pasta Class",
+        category: "Hands-On Classes & Makers",
+        area: "Overland Park & Leawood",
+        neighborhood: "Leawood (Park Place)",
+        duration: "2.5 Hours",
+        timings: ["Evening Out", "Year-Round Indoor"],
+        timingLabel: "Evening Out • Interactive Culinary Class",
+        summary: "Roll fresh handmade pasta or master gourmet dishes side-by-side with a chef instructor before sitting down to enjoy the meal together.",
+        fullDescription: "Set in walkable Park Place in Leawood, Taste Buds Kitchen offers lively evening cooking workshops for adults—ranging from handmade Italian pasta and rustic French bistro menus to artisan sushi rolling—ending with a shared dinner around the table.",
+        highlights: [
+          "Hands-on prep and cooking from scratch with chef guidance",
+          "Popular themes include Handmade Pasta, Bistro Steakhouse & Artisan Sushi",
+          "Relaxed sit-down dinner enjoying everything you created together"
+        ],
+        address: "5336 W 116th Pl, Leawood, KS 66211",
+        website: "https://tastebudskitchen.com/leawood/",
+        tags: ["Indoor", "Hands-On", "Advance Booking"],
+        tips: "Park Place has charming boutiques and coffee spots right outside if you want to arrive a little early for a stroll."
+      },
+      {
+        id: 8,
+        featuredTopPick: false,
+        title: "Candle & Scent Blending Workshop in Crossroads",
+        category: "Hands-On Classes & Makers",
+        area: "Crossroads & Downtown",
+        neighborhood: "Crossroads Arts District",
+        duration: "60–90 Minutes",
+        timings: ["Daytime / Afternoon", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • Custom Pouring Studio",
+        summary: "Explore dozens of botanical, woodsy, and warm spice fragrance oils to design a custom scent blend and hand-pour your own soy candle.",
+        fullDescription: "Step into a cozy Crossroads fragrance bar where scent stylists help you test and pair essential and fragrance oils—from cedarwood and bourbon vanilla to crisp bergamot—before pouring and labeling your custom soy candles.",
+        highlights: [
+          "Sample and blend from a wall of 80+ distinct fragrance notes",
+          "Hand-pour custom soy candles with personalized labels",
+          "Walkable to Crossroads galleries, cafes, and dinner spots while candles set"
+        ],
+        address: "Crossroads Arts District, Kansas City, MO 64108",
+        website: "https://www.visitkc.com/visitors/things-do/shopping/crossroads-arts-district",
+        tags: ["Indoor", "Hands-On"],
+        tips: "Pour your candles before lunch or gallery hopping in the Crossroads so they have about two hours to cool completely."
+      },
+
+      // 3. Immersive & Interactive Games (4)
+      {
+        id: 9,
+        featuredTopPick: false,
+        title: "ATLAS9 — Immersive Art & Interactive Mystery Experience",
+        category: "Immersive & Interactive Games",
+        area: "Crossroads & Downtown",
+        neighborhood: "Kansas City Metro",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Half-Day Experience", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Multi-Room Interactive World",
+        summary: "Step inside an expansive, story-rich immersive art and mystery world filled with secret passages, tactile puzzles, and cinematic environments.",
+        fullDescription: "Blending large-scale theatrical installations with hands-on discovery, ATLAS9 invites visitors to explore surreal rooms, uncover hidden clues, and interact with imaginative set pieces at your own pace.",
+        highlights: [
+          "Expansive multi-room theatrical environments and interactive installations",
+          "Explore at your own pace—uncover hidden clues or simply admire the art",
+          "Completely indoor, climate-controlled adventure"
+        ],
+        address: "Kansas City, MO",
+        website: "https://www.visitkc.com/visitors/things-do/arts-culture",
+        tags: ["Indoor", "Hands-On", "Advance Booking"],
+        tips: "Take your time opening drawers, inspecting artifacts, and following connecting storylines between rooms."
+      },
+      {
+        id: 10,
+        featuredTopPick: false,
+        title: "BRKTHROUGH Overland Park — 40+ Interactive Challenge Rooms",
+        category: "Immersive & Interactive Games",
+        area: "Overland Park & Leawood",
+        neighborhood: "Overland Park (Corbin Park)",
+        duration: "2 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Fast-Paced Challenge Arena",
+        summary: "Tap your wristband to enter 40+ high-energy puzzle, trivia, and skill rooms—playing whichever rooms look most fun at your own pace.",
+        fullDescription: "Unlike a single locked escape room, BRKTHROUGH gives you two full hours to roam freely across more than 40 uniquely designed challenge rooms—mixing word puzzles, memory games, light-up floor challenges, and trivia with zero claustrophobia.",
+        highlights: [
+          "Over 40 distinct 3-to-5-minute challenge rooms mixing brainteasers and skill",
+          "No locked doors—move freely between rooms and replay favorites",
+          "On-site lounge with shareable bites and craft beverages"
+        ],
+        address: "6403 W 135th St, Overland Park, KS 66223",
+        website: "https://brkthrough.com/overland-park/",
+        tags: ["Indoor", "Hands-On", "Advance Booking"],
+        tips: "Wear comfortable sneakers so you can easily jump between logic puzzles and light coordination rooms."
+      },
+      {
+        id: 11,
+        featuredTopPick: false,
+        title: "Breakout KC — River Market Private Escape Rooms",
+        category: "Immersive & Interactive Games",
+        area: "River Market",
+        neighborhood: "River Market",
+        duration: "60 Minutes",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Private 60-Min Mystery",
+        summary: "Work together in a 100% private, story-driven escape adventure—from a Kansas City Prohibition speakeasy heist to a classic mystery.",
+        fullDescription: "Located right along the KC Streetcar line in River Market, Breakout KC offers private 60-minute puzzle adventures featuring custom-built Kansas City storylines and clever mechanical clues.",
+        highlights: [
+          "Every booking is 100% private for just the two of you",
+          "Locally inspired themes including KC Prohibition and classic detective mysteries",
+          "Steps from River Market cafes and the KC Streetcar"
+        ],
+        address: "115 W 3rd St, Kansas City, MO 64105",
+        website: "https://breakoutgames.com/kansas-city",
+        tags: ["Indoor", "Hands-On", "Advance Booking"],
+        tips: "Great rainy-day or afternoon brainteaser that pairs effortlessly with lunch at nearby City Market."
+      },
+      {
+        id: 12,
+        featuredTopPick: false,
+        title: "Board Game & Waffle Cafe Experience",
+        category: "Immersive & Interactive Games",
+        area: "Crossroads & Downtown",
+        neighborhood: "Crossroads & River Market Area",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Cozy Tabletop Lounge",
+        summary: "Unwind over savory and sweet Liège waffles, specialty coffees, and a curated shelf of classic and modern two-player board games.",
+        fullDescription: "Settle into a cozy table with freshly pressed Belgian-style waffles, espresso drinks, and your pick from a wall of strategy, word, and classic tabletop games—complete with friendly staff happy to recommend great two-player titles.",
+        highlights: [
+          "Hundreds of classic and modern tabletop games ready to play",
+          "Sweet and savory waffles, craft sodas, and specialty coffee drinks",
+          "Zero rush—an ideal low-key afternoon recharge between sightseeing stops"
+        ],
+        address: "Downtown / Crossroads Corridor, Kansas City, MO",
+        website: "https://www.visitkc.com/visitors/things-do/food-drink/coffee-tea",
+        tags: ["Indoor"],
+        tips: "Ask the staff for their favorite 30-minute two-player strategy or card game recommendations."
+      },
+
+      // 4. Live Music & Performing Arts (4)
+      {
+        id: 13,
+        featuredTopPick: false,
+        title: "Kauffman Center for the Performing Arts — Symphony & Stage Shows",
+        category: "Live Music & Performing Arts",
+        area: "Crossroads & Downtown",
+        neighborhood: "Downtown / Crossroads",
+        duration: "2.5 Hours",
+        timings: ["Evening Out", "Year-Round Indoor"],
+        timingLabel: "Evening Out • Architectural Icon & Live Performance",
+        summary: "Experience world-class acoustics and sweeping skyline views inside Moshe Safdie's iconic glass-and-steel performing arts landmark.",
+        fullDescription: "Home to the Kansas City Symphony, Lyric Opera, and Kansas City Ballet—plus touring Broadway and concert headliners—the Kauffman Center is a breathtaking architectural centerpiece whether you attend an evening performance or admire the soaring glass Brandmeyer Great Hall.",
+        highlights: [
+          "Choose from Kansas City Symphony concerts, ballet, or touring stage productions",
+          "Iconic Moshe Safdie architecture with panoramic downtown skyline windows",
+          "Pre-show dining options right inside the center or steps away in the Crossroads"
+        ],
+        address: "1601 Broadway Blvd, Kansas City, MO 64108",
+        website: "https://www.kauffmancenter.org/",
+        tags: ["Indoor", "Live Entertainment", "Advance Booking"],
+        tips: "Arrive 45 minutes before curtain to stroll the glass-walled lobby at sunset and take in the skyline view."
+      },
+      {
+        id: 14,
+        featuredTopPick: false,
+        title: "Black Dolphin — Intimate Live Kansas City Jazz",
+        category: "Live Music & Performing Arts",
+        area: "Crossroads & Downtown",
+        neighborhood: "Crossroads Arts District",
+        duration: "2 Hours",
+        timings: ["Evening Out", "Year-Round Indoor"],
+        timingLabel: "Evening Out • Intimate Listening Lounge",
+        summary: "Settle into velvet banquettes beside the Green Lady Lounge for soulful, unhurried Kansas City jazz in a warm vintage listening room.",
+        fullDescription: "Adjacent to the famed Green Lady Lounge in the Crossroads, Black Dolphin delivers authentic Kansas City jazz with stellar sightlines, a classic baby grand piano stage, and zero TV screens to distract from the music.",
+        highlights: [
+          "Live Kansas City jazz quartets and trios in an intimate listening-room setting",
+          "Classic mid-century lounge atmosphere with no TVs or distractions",
+          "Walkable to Crossroads restaurants for dinner before the set"
+        ],
+        address: "1813 Grand Blvd, Kansas City, MO 64108",
+        website: "https://www.greenladylounge.com/",
+        tags: ["Indoor", "Live Entertainment"],
+        tips: "Early evening sets around 6:00–8:00 PM are relaxed, easy to snag a great booth for two, and uncrowded."
+      },
+      {
+        id: 15,
+        featuredTopPick: false,
+        title: "The Blue Room at 18th & Vine — Historic Jazz Club",
+        category: "Live Music & Performing Arts",
+        area: "18th & Vine",
+        neighborhood: "18th & Vine Historic Jazz District",
+        duration: "2 Hours",
+        timings: ["Evening Out", "Year-Round Indoor"],
+        timingLabel: "Evening Out • Historic Jazz Heritage Club",
+        summary: "Step into a working jazz club located inside the American Jazz Museum, honoring the birthplace of Count Basie and Charlie Parker's swing sound.",
+        fullDescription: "Named after the famed 1930s Street Hotel club, The Blue Room showcases live regional and national jazz artists in the heart of the historic 18th & Vine district where Kansas City swing was born.",
+        highlights: [
+          "Live jazz performances celebrating Kansas City's legendary swing heritage",
+          "Located right inside the historic 18th & Vine Jazz District",
+          "Displays of vintage jazz photography and memorabilia throughout the club"
+        ],
+        address: "1616 E 18th St, Kansas City, MO 64108",
+        website: "https://americanjazzmuseum.org/the-blue-room/",
+        tags: ["Indoor", "Live Entertainment"],
+        tips: "Check their weekly lineup—Monday jam sessions and weekend evening sets are classic KC traditions."
+      },
+      {
+        id: 16,
+        featuredTopPick: false,
+        title: "Starlight Theatre / Uptown Live Concert Night",
+        category: "Live Music & Performing Arts",
+        area: "Country Club Plaza & Midtown",
+        neighborhood: "Swope Park / Midtown",
+        duration: "2.5–3 Hours",
+        timings: ["Evening Out"],
+        timingLabel: "Evening Out • Touring Concerts & Broadway",
+        summary: "Catch a touring concert or Broadway musical under the stars at historic Starlight Theatre or inside the ornate 1928 Uptown Theater.",
+        fullDescription: "Depending on the season of your visit, enjoy an open-air Broadway musical or concert beneath the brick towers of Starlight Theatre in Swope Park, or an intimate concert inside the Mediterranean-revival Uptown Theater in Midtown.",
+        highlights: [
+          "Starlight Theatre offers open-air summer/fall Broadway and concerts under the stars",
+          "Uptown Theater hosts year-round concerts and comedy in a 1928 landmark",
+          "Reserved seating options with easy parking and pre-show dining nearby"
+        ],
+        address: "4600 Starlight Rd / 3700 Broadway Blvd, Kansas City, MO",
+        website: "https://www.kcstarlight.com/",
+        tags: ["Live Entertainment", "Advance Booking"],
+        tips: "Once you pick your favorite travel dates, we'll pull the exact concert and theatre calendar for that week."
+      },
+
+      // 5. Iconic KC Landmarks (4)
+      {
+        id: 17,
+        featuredTopPick: false,
+        title: "Union Station Kansas City & Arvin Gottlieb Planetarium",
+        category: "Iconic KC Landmarks",
+        area: "Crossroads & Downtown",
+        neighborhood: "Crown Center / Crossroads",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Half-Day Experience", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • Historic Landmark & Planetarium",
+        summary: "Marvel at 95-foot Beaux-Arts ceilings and massive chandeliers inside this restored 1914 train station, paired with a star show in the dome planetarium.",
+        fullDescription: "One of America's grandest surviving train stations, Union Station Kansas City features soaring coffered ceilings, three 3,500-pound chandeliers, historic rail exhibits, and immersive astronomy shows inside the Arvin Gottlieb Planetarium.",
+        highlights: [
+          "Soaring 1914 Beaux-Arts Grand Hall with iconic clock and chandeliers",
+          "Immersive 60-foot dome shows at the Arvin Gottlieb Planetarium",
+          "Connected via covered skywalk to Crown Center shops and dining"
+        ],
+        address: "30 W Pershing Rd, Kansas City, MO 64108",
+        website: "https://unionstation.org/",
+        tags: ["Indoor"],
+        tips: "Walk across the pedestrian bridge directly behind Union Station for a scenic view of the Liberty Memorial."
+      },
+      {
+        id: 18,
+        featuredTopPick: false,
+        title: "National WWI Museum & Liberty Memorial Tower Observation Deck",
+        category: "Iconic KC Landmarks",
+        area: "Crossroads & Downtown",
+        neighborhood: "Downtown / Penn Valley Park",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Half-Day Experience", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • America's Official WWI Museum",
+        summary: "Walk across a glass bridge suspended above 9,000 red poppies and ride the elevator to the top of the 217-foot Liberty Memorial Tower for KC's best skyline view.",
+        fullDescription: "Recognized as America's official World War I museum, this moving, world-renowned institution pairs extraordinary interactive galleries with panoramic 360-degree views of downtown Kansas City from the top of the Liberty Memorial Tower.",
+        highlights: [
+          "Iconic glass bridge suspended over a field of 9,000 red poppies",
+          "Elevator ride to the open-air observation deck atop the 217-foot tower",
+          "World-class storytelling and full-scale historical exhibitions"
+        ],
+        address: "2 Memorial Dr, Kansas City, MO 64108",
+        website: "https://www.theworldwar.org/",
+        tags: ["Indoor"],
+        tips: "Even if you prefer a shorter visit, taking the elevator up the Liberty Memorial Tower for the skyline panorama is unforgettable."
+      },
+      {
+        id: 19,
+        featuredTopPick: false,
+        title: "Country Club Plaza Moorish Architecture & Fountains",
+        category: "Iconic KC Landmarks",
+        area: "Country Club Plaza & Midtown",
+        neighborhood: "Country Club Plaza",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Half-Day Experience"],
+        timingLabel: "Afternoon or Evening • Scenic Stroll & Fountains",
+        summary: "Stroll 15 blocks of Seville-inspired tilework, wrought-iron balconies, courtyards, and cascading fountains—the 'City of Fountains' at its finest.",
+        fullDescription: "Designed in 1922 after Seville, Spain, the Country Club Plaza blends hand-painted ceramic tilework, replicas of the Giralda Tower, tree-lined walkways, and more than 30 fountains alongside sidewalk cafes and galleries.",
+        highlights: [
+          "Seville-inspired Spanish architecture, mosaics, and bell towers",
+          "Over 30 ornate fountains—giving Kansas City its 'City of Fountains' nickname",
+          "Sidewalk cafes, bakeries, and shaded courtyards for an unhurried walk"
+        ],
+        address: "4750 Broadway Blvd, Kansas City, MO 64112",
+        website: "https://countryclubplaza.com/",
+        tags: [],
+        tips: "Late afternoon into dusk is magical as the courtyard lights glow against the terracotta tile roofs."
+      },
+      {
+        id: 20,
+        featuredTopPick: false,
+        title: "Ride the Fare-Free KC Streetcar Line",
+        category: "Iconic KC Landmarks",
+        area: "Crossroads & Downtown",
+        neighborhood: "River Market to Union Station / Plaza Corridor",
+        duration: "1–2 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Anytime • Hop-On, Hop-Off Sightseeing",
+        summary: "Hop on and off Kansas City's sleek, climate-controlled streetcar—linking River Market, Downtown, Power & Light, the Crossroads, and Union Station.",
+        fullDescription: "No parking or driving required—step aboard the modern KC Streetcar to glide effortlessly between Kansas City's most vibrant neighborhoods, hopping off whenever a bakery, mural, or landmark catches your eye.",
+        highlights: [
+          "Frequent arrivals every 10–15 minutes with level, step-free boarding",
+          "Connects River Market, Downtown, Crossroads Arts District, and Union Station",
+          "Effortless way to combine multiple stops in one relaxed afternoon"
+        ],
+        address: "Main Street Corridor (River Market to Union Station), Kansas City, MO",
+        website: "https://kcstreetcar.org/",
+        tags: ["Indoor"],
+        tips: "Use the streetcar as your stress-free connector between City Market, the Crossroads Food Tour, and Union Station."
+      },
+
+      // 6. Culture, Gardens & Recreation (4)
+      {
+        id: 21,
+        featuredTopPick: false,
+        title: "The Nelson-Atkins Museum of Art & Sculpture Park",
+        category: "Culture, Gardens & Recreation",
+        area: "Country Club Plaza & Midtown",
+        neighborhood: "Southmoreland / Plaza Edge",
+        duration: "2–3 Hours",
+        timings: ["Daytime / Afternoon", "Half-Day Experience", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • World-Class Art & Sculpture Lawn",
+        summary: "Wander 22 acres of lush lawns dotted with giant Shuttlecock sculptures and explore 5,000 years of art inside a neoclassical temple and glowing glass wing.",
+        fullDescription: "Set just east of the Country Club Plaza, The Nelson-Atkins pairs a grand 1933 Beaux-Arts museum with Steven Holl's luminous Bloch Building and the Donald J. Hall Sculpture Park—renowned for Claes Oldenburg's monumental Shuttlecocks.",
+        highlights: [
+          "Stroll the 22-acre sculpture park featuring the iconic giant Shuttlecocks",
+          "Highlights span Impressionist masterpieces, Asian art, and American classics",
+          "Sunny Rozzelle Court restaurant modeled after a 15th-century Italian courtyard"
+        ],
+        address: "4525 Oak St, Kansas City, MO 64111",
+        website: "https://nelson-atkins.org/",
+        tags: ["Indoor"],
+        tips: "Closed on Tuesdays and Wednesdays—plan this for Thursday through Monday, and don't miss coffee or lunch in Rozzelle Court."
+      },
+      {
+        id: 22,
+        featuredTopPick: false,
+        title: "Negro Leagues Baseball Museum",
+        category: "Culture, Gardens & Recreation",
+        area: "18th & Vine",
+        neighborhood: "18th & Vine Historic Jazz District",
+        duration: "1.5–2 Hours",
+        timings: ["Daytime / Afternoon", "Year-Round Indoor"],
+        timingLabel: "Daytime / Afternoon • Inspiring Sports & Cultural History",
+        summary: "Walk onto the Field of Legends surrounded by life-size bronze statues of Satchel Paige, Josh Gibson, and Buck O'Neil in this deeply moving museum.",
+        fullDescription: "Located in the historic 18th & Vine district where the Negro National League was founded in 1920, this museum brings baseball's greatest untold stories to life through rare artifacts, vintage films, and the iconic Field of Legends.",
+        highlights: [
+          "Step onto the Field of Legends alongside life-size bronze player statues",
+          "Inspiring stories of Buck O'Neil, Jackie Robinson, Satchel Paige, and KC Monarchs",
+          "Shares a building with the American Jazz Museum for an easy double visit"
+        ],
+        address: "1616 E 18th St, Kansas City, MO 64108",
+        website: "https://www.nlbm.com/",
+        tags: ["Indoor"],
+        tips: "Closed on Mondays—pair an afternoon visit here with classic KC barbecue just a few blocks away at Arthur Bryant's."
+      },
+      {
+        id: 23,
+        featuredTopPick: false,
+        title: "Pinstripes Bocce & Bistro at Prairiefire",
+        category: "Culture, Gardens & Recreation",
+        area: "Overland Park & Leawood",
+        neighborhood: "Overland Park (Prairiefire)",
+        duration: "2 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Indoor Bocce & Italian Bistro",
+        summary: "Enjoy a relaxed game of indoor bocce ball on groomed courts paired with wood-fired Italian-American dishes and lakeside patio views.",
+        fullDescription: "Located in Overland Park's Prairiefire district, Pinstripes combines climate-controlled indoor bocce courts and bowling lanes with an inviting bistro serving wood-fired flatbreads, pastas, and handcrafted gelato.",
+        highlights: [
+          "Easygoing, social indoor bocce courts—fun at any pace",
+          "Full bistro menu served right beside your court or in the dining room",
+          "Scenic Prairiefire promenade and lakeside walking path right outside"
+        ],
+        address: "13500 Nall Ave, Overland Park, KS 66223",
+        website: "https://www.pinstripes.com/overland-park/",
+        tags: ["Indoor", "Advance Booking"],
+        tips: "Reserving an indoor bocce court for an hour before or after dinner makes for a super fun, low-key evening."
+      },
+      {
+        id: 24,
+        featuredTopPick: false,
+        title: "Topgolf Overland Park Climate-Controlled Bays",
+        category: "Culture, Gardens & Recreation",
+        area: "Overland Park & Leawood",
+        neighborhood: "Overland Park",
+        duration: "2 Hours",
+        timings: ["Daytime / Afternoon", "Evening Out", "Year-Round Indoor"],
+        timingLabel: "Afternoon or Evening • Climate-Controlled Bays",
+        summary: "Relax in a private, weather-protected hitting bay with microchipped target games like Angry Birds and TopPressure—fun whether you golf or not.",
+        fullDescription: "With heated and cooled covered bays overlooking a giant outfield of glowing targets, Topgolf uses microchipped balls that automatically score points so experienced golfers and complete beginners can play together effortlessly.",
+        highlights: [
+          "Private, climate-controlled bays comfortable in any season",
+          "Interactive target games suited for every skill level",
+          "Comfortable lounge seating with shareable plates and drinks delivered to your bay"
+        ],
+        address: "10611 Nall Ave, Overland Park, KS 66207",
+        website: "https://topgolf.com/us/overland-park/",
+        tags: ["Indoor", "Advance Booking"],
+        tips: "Clubs are provided right in the bay—no gear needed, just show up and enjoy."
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Food & Culinary Tours",
+      "Hands-On Classes & Makers",
+      "Immersive & Interactive Games",
+      "Live Music & Performing Arts",
+      "Iconic KC Landmarks",
+      "Culture, Gardens & Recreation"
+    ];
+
+    const QUICK_VIBES = [
+      "★ Our Top Pick",
+      "Indoor",
+      "Advance Booking",
+      "Hands-On",
+      "Live Entertainment"
+    ];
+
+    const CATEGORY_STYLES = {
+      "Food & Culinary Tours": "bg-gold-100 text-gold-700 border border-gold-500/30",
+      "Hands-On Classes & Makers": "bg-burgundy-50 text-burgundy-600 border border-burgundy-600/20",
+      "Immersive & Interactive Games": "bg-forest-50 text-forest-600 border border-forest-600/20",
+      "Live Music & Performing Arts": "bg-purple-50 text-purple-800 border border-purple-600/20",
+      "Iconic KC Landmarks": "bg-amber-50 text-amber-800 border border-amber-600/20",
+      "Culture, Gardens & Recreation": "bg-emerald-50 text-emerald-800 border border-emerald-600/20"
+    };
+
+    const STORAGE_KEY = "ryan_emily_kc_wishlist_v1";
+
+    let state = {
+      selectedCategory: "All",
+      selectedTiming: "All Timings",
+      selectedArea: "All Areas",
+      selectedVibes: new Set(),
+      searchQuery: "",
+      wishlist: {}, // { [id]: { id, slot, note } }
+      activeModalItemId: null,
+      envelopeOpened: false
+    };
+
+    /* =====================================================================
+       3D WEDDING THANK-YOU ENVELOPE CHOREOGRAPHY
+    ====================================================================== */
+    function spawnGoldSparkles(originX, originY) {
+      const colors = ["#C9A24B", "#D8B464", "#B8860B", "#6B1D2F", "#FFFDF9"];
+      const particleCount = 28;
+
+      for (let i = 0; i < particleCount; i++) {
+        const dot = document.createElement("span");
+        dot.className = "sparkle-particle";
+        const size = Math.floor(Math.random() * 6) + 5;
+        const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.4;
+        const distance = 70 + Math.random() * 120;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 22;
+
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${originX}px`;
+        dot.style.top = `${originY}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.setProperty("--tx", `${tx}px`);
+        dot.style.setProperty("--ty", `${ty}px`);
+
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 1000);
+      }
+    }
+
+    function openWeddingEnvelope() {
+      if (state.envelopeOpened) return;
+      state.envelopeOpened = true;
+
+      const sealBtn = document.getElementById("waxSealBtn");
+      const rect = sealBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      // Golden sparkle burst from the wax seal
+      spawnGoldSparkles(centerX, centerY);
+
+      // 3D top flap rotateX(180deg) fold & rising preview letter
+      const envelope = document.getElementById("weddingEnvelope");
+      envelope.classList.add("envelope-open");
+
+      // Smoothly fade front address & postmark as envelope opens
+      document.getElementById("envelopeFrontText").style.opacity = "0";
+      document.getElementById("envelopePostmark").style.opacity = "0";
+      document.getElementById("envelopeCaption").style.opacity = "0";
+
+      // Reveal full heirloom letter card
+      setTimeout(() => {
+        const stageContainer = document.getElementById("envelopeStageContainer");
+        const letterCard = document.getElementById("thankYouLetterCard");
+        stageContainer.classList.add("hidden");
+        letterCard.classList.remove("hidden");
+        letterCard.classList.add("letter-card-enter");
+      }, 1050);
+    }
+
+    function enterCatalogFromLetter() {
+      const overlay = document.getElementById("envelopeOverlay");
+      overlay.style.opacity = "0";
+      overlay.style.pointerEvents = "none";
+      document.body.classList.remove("overflow-hidden");
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 500);
+    }
+
+    function skipEnvelopeIntro() {
+      enterCatalogFromLetter();
+    }
+
+    function replayEnvelopeIntro() {
+      state.envelopeOpened = false;
+
+      const overlay = document.getElementById("envelopeOverlay");
+      const stageContainer = document.getElementById("envelopeStageContainer");
+      const letterCard = document.getElementById("thankYouLetterCard");
+      const envelope = document.getElementById("weddingEnvelope");
+
+      envelope.classList.remove("envelope-open");
+      document.getElementById("envelopeFrontText").style.opacity = "1";
+      document.getElementById("envelopePostmark").style.opacity = "1";
+      document.getElementById("envelopeCaption").style.opacity = "1";
+
+      letterCard.classList.add("hidden");
+      letterCard.classList.remove("letter-card-enter");
+      stageContainer.classList.remove("hidden");
+
+      overlay.classList.remove("hidden");
+      overlay.style.pointerEvents = "auto";
+      void overlay.offsetWidth;
+      overlay.style.opacity = "1";
+      document.body.classList.add("overflow-hidden");
+    }
+
+    /* =====================================================================
+       PERSISTENT WISHLIST STORAGE
+    ====================================================================== */
+    function loadWishlist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.wishlist = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Unable to read wishlist from localStorage:", err);
+      }
+    }
+
+    function persistWishlist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wishlist));
+      } catch (err) {
+        console.warn("Unable to save wishlist to localStorage:", err);
+      }
+    }
+
+    /* =====================================================================
+       CATALOG RENDERING & FILTERS
+    ====================================================================== */
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat;
+        const count = cat === "All"
+          ? EXPERIENCES.length
+          : EXPERIENCES.filter(item => item.category === cat).length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              isActive
+                ? "bg-burgundy-600 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-ivory-300 hover:bg-ivory-200/70"
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full ${
+              isActive ? "bg-white/20 text-white" : "bg-ivory-100 text-mutedslate"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderQuickVibes() {
+      const container = document.getElementById("quickVibeContainer");
+      container.innerHTML = QUICK_VIBES.map(vibe => {
+        const active = state.selectedVibes.has(vibe);
+        return `
+          <button
+            type="button"
+            onclick="toggleQuickVibe('${vibe.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium transition ${
+              active
+                ? "bg-forest-600 text-white shadow-2xs"
+                : "bg-white text-charcoal-800 border border-ivory-300 hover:border-forest-600/50"
+            }"
+          >
+            ${active ? '<span>✓</span>' : ''}
+            <span>${vibe}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function getFilteredExperiences() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return EXPERIENCES.filter(item => {
+        if (state.selectedCategory !== "All" && item.category !== state.selectedCategory) {
+          return false;
+        }
+        if (state.selectedTiming !== "All Timings" && !item.timings.includes(state.selectedTiming)) {
+          return false;
+        }
+        if (state.selectedArea !== "All Areas" && item.area !== state.selectedArea) {
+          return false;
+        }
+        for (const vibe of state.selectedVibes) {
+          if (!item.tags.includes(vibe)) {
+            return false;
+          }
+        }
+        if (q) {
+          const haystack = [
+            item.title,
+            item.category,
+            item.area,
+            item.neighborhood,
+            item.summary,
+            item.fullDescription,
+            item.tips,
+            ...item.highlights,
+            ...item.tags
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsText = document.getElementById("resultsCountText");
+      const resetBtn = document.getElementById("resetFiltersBtn");
+
+      const items = getFilteredExperiences();
+      const hasActiveFilters =
+        state.selectedCategory !== "All" ||
+        state.selectedTiming !== "All Timings" ||
+        state.selectedArea !== "All Areas" ||
+        state.selectedVibes.size > 0 ||
+        state.searchQuery.trim() !== "";
+
+      resetBtn.classList.toggle("hidden", !hasActiveFilters);
+      resultsText.textContent = items.length === EXPERIENCES.length
+        ? `Showing all ${EXPERIENCES.length} Kansas City experiences`
+        : `Showing ${items.length} of ${EXPERIENCES.length} experiences`;
+
+      if (items.length === 0) {
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = items.map(item => {
+        const isSaved = Boolean(state.wishlist[item.id]);
+        const savedSlot = isSaved ? state.wishlist[item.id].slot : null;
+        const badgeStyle = CATEGORY_STYLES[item.category] || "bg-ivory-200 text-charcoal-800";
+
+        return `
+          <article
+            onclick="openDetailModal(${item.id})"
+            class="card-hover cursor-pointer bg-ivory-50 border ${
+              item.featuredTopPick
+                ? "border-gold-500 ring-2 ring-gold-500/30 shadow-md"
+                : isSaved
+                  ? "border-burgundy-600 ring-1 ring-burgundy-600/20"
+                  : "border-ivory-300"
+            } rounded-2xl p-5 shadow-2xs hover:shadow-md flex flex-col justify-between relative"
+          >
+            <div>
+              ${item.featuredTopPick ? `
+                <div class="mb-3">
+                  <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-gold-600 to-gold-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-2xs tracking-wide">
+                    <span>★ Ryan &amp; Emily's Top Pick</span>
+                  </span>
+                </div>
+              ` : ""}
+
+              <!-- Top Row: Category Badge & Duration -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                  ${item.category}
+                </span>
+                <span class="text-[11px] font-medium text-mutedslate bg-ivory-200/80 px-2.5 py-0.5 rounded-md">
+                  ${item.duration}
+                </span>
+              </div>
+
+              <!-- Neighborhood -->
+              <div class="flex items-center gap-1 text-xs font-medium text-forest-600 mb-1">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="truncate">${item.neighborhood}</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-display text-xl font-bold text-charcoal-900 leading-snug mb-2">
+                ${item.title}
+              </h3>
+
+              <!-- Concise Description -->
+              <p class="text-sm text-charcoal-800/90 leading-relaxed mb-3.5">
+                ${item.summary}
+              </p>
+
+              <!-- Key Highlight Box -->
+              <p class="text-xs text-mutedslate bg-ivory-100 border border-ivory-200 rounded-xl px-3 py-2 mb-4">
+                <span class="font-semibold text-charcoal-900">Highlight:</span> ${item.highlights[0]}
+              </p>
+            </div>
+
+            <!-- Footer Metadata & Actions -->
+            <div class="pt-3.5 border-t border-ivory-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-700 bg-forest-50 px-2.5 py-1 rounded-lg">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>${item.timings[0]}</span>
+                </span>
+
+                ${isSaved && savedSlot && savedSlot !== "Anytime / Flexible" ? `
+                  <span class="text-[11px] font-bold text-burgundy-600 bg-burgundy-50 px-2 py-0.5 rounded-md truncate max-w-[165px]">
+                    ${savedSlot}
+                  </span>
+                ` : ""}
+              </div>
+
+              <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                <button
+                  type="button"
+                  onclick="openDetailModal(${item.id})"
+                  class="flex-1 bg-ivory-200/80 hover:bg-ivory-200 text-charcoal-900 text-xs font-semibold py-2.5 px-3 rounded-xl transition"
+                >
+                  Details
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleWishlistItem(${item.id})"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 px-3 rounded-xl transition ${
+                    isSaved
+                      ? "bg-burgundy-600 hover:bg-burgundy-700 text-white shadow-2xs"
+                      : "bg-forest-600 hover:bg-forest-700 text-white"
+                  }"
+                >
+                  ${isSaved ? `<span>♥ Saved</span>` : `<span>♡ Save Pick</span>`}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(category) {
+      state.selectedCategory = category;
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    function toggleQuickVibe(vibe) {
+      if (state.selectedVibes.has(vibe)) {
+        state.selectedVibes.delete(vibe);
+      } else {
+        state.selectedVibes.add(vibe);
+      }
+      renderQuickVibes();
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = "All";
+      state.selectedTiming = "All Timings";
+      state.selectedArea = "All Areas";
+      state.selectedVibes.clear();
+      state.searchQuery = "";
+
+      document.getElementById("timingDropdown").value = "All Timings";
+      document.getElementById("areaDropdown").value = "All Areas";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+
+      renderCategoryTabs();
+      renderQuickVibes();
+      renderCatalog();
+    }
+
+    /* =====================================================================
+       WISHLIST MANAGEMENT
+    ====================================================================== */
+    function toggleWishlistItem(id, customSlot = null) {
+      if (state.wishlist[id]) {
+        delete state.wishlist[id];
+        showToast("Removed from Our KC Wishlist");
+      } else {
+        state.wishlist[id] = {
+          id,
+          slot: customSlot || "Anytime / Flexible",
+          note: ""
+        };
+        showToast("Added to Our KC Wishlist!");
+      }
+      persistWishlist();
+      updateWishlistBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+      if (state.activeModalItemId === id) {
+        updateModalFooterControls(id);
+      }
+    }
+
+    function assignWishlistSlot(id, slot) {
+      if (!state.wishlist[id]) {
+        state.wishlist[id] = { id, slot, note: "" };
+      } else {
+        state.wishlist[id].slot = slot;
+      }
+      persistWishlist();
+      updateWishlistBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+      showToast(slot === "Anytime / Flexible" ? "Set to Anytime / Flexible" : `Trip slot: ${slot}`);
+    }
+
+    function updateWishlistNote(id, noteText) {
+      if (state.wishlist[id]) {
+        state.wishlist[id].note = noteText;
+        persistWishlist();
+      }
+    }
+
+    function updateWishlistBadges() {
+      const count = Object.keys(state.wishlist).length;
+      document.getElementById("mobileWishlistBadge").textContent = count;
+      document.getElementById("desktopWishlistBadge").textContent = count;
+    }
+
+    /* =====================================================================
+       DETAIL MODAL
+    ====================================================================== */
+    function openDetailModal(id) {
+      const item = EXPERIENCES.find(i => i.id === id);
+      if (!item) return;
+
+      state.activeModalItemId = id;
+
+      document.getElementById("modalTopPickBanner").classList.toggle("hidden", !item.featuredTopPick);
+
+      const badge = document.getElementById("modalCategoryBadge");
+      badge.textContent = item.category;
+      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${CATEGORY_STYLES[item.category] || ""}`;
+
+      document.getElementById("modalAreaBadge").textContent = item.area;
+      document.getElementById("modalDurationBadge").textContent = `Typical Pace: ${item.duration}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalFullDescription").textContent = item.fullDescription;
+      document.getElementById("modalTimingInfo").textContent = item.timingLabel;
+      document.getElementById("modalLocation").textContent = `${item.neighborhood} • ${item.address}`;
+      document.getElementById("modalWebsiteLink").href = item.website;
+      document.getElementById("modalTips").textContent = item.tips;
+
+      document.getElementById("modalHighlights").innerHTML = item.highlights
+        .map(h => `<li>${h}</li>`)
+        .join("");
+
+      document.getElementById("modalTags").innerHTML = item.tags
+        .map(t => `<span class="text-xs font-medium bg-ivory-50 border border-ivory-300 text-charcoal-800 px-2.5 py-1 rounded-lg">${t}</span>`)
+        .join("");
+
+      updateModalFooterControls(id);
+
+      document.getElementById("detailModal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function updateModalFooterControls(id) {
+      const isSaved = Boolean(state.wishlist[id]);
+      const slotSelect = document.getElementById("modalSlotSelect");
+      const saveBtn = document.getElementById("modalSaveBtn");
+
+      slotSelect.value = isSaved ? state.wishlist[id].slot : "Anytime / Flexible";
+
+      if (isSaved) {
+        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-burgundy-600 hover:bg-burgundy-700 text-white transition";
+        saveBtn.innerHTML = `<span>♥ Saved in Wishlist (Remove)</span>`;
+      } else {
+        saveBtn.className = "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest-600 hover:bg-forest-700 text-white transition";
+        saveBtn.innerHTML = `<span>♡ Add to Our Wishlist</span>`;
+      }
+    }
+
+    function handleModalSlotChange() {
+      const id = state.activeModalItemId;
+      if (!id) return;
+      const selectedSlot = document.getElementById("modalSlotSelect").value;
+      assignWishlistSlot(id, selectedSlot);
+      updateModalFooterControls(id);
+    }
+
+    function toggleWishlistFromModal() {
+      const id = state.activeModalItemId;
+      if (!id) return;
+      const selectedSlot = document.getElementById("modalSlotSelect").value;
+      toggleWishlistItem(id, selectedSlot);
+    }
+
+    function closeDetailModal() {
+      state.activeModalItemId = null;
+      document.getElementById("detailModal").classList.add("hidden");
+      if (document.getElementById("wishlistDrawer").classList.contains("hidden") &&
+          document.getElementById("envelopeOverlay").classList.contains("hidden")) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    /* =====================================================================
+       WISHLIST DRAWER
+    ====================================================================== */
+    function toggleWishlistDrawer(open) {
+      const drawer = document.getElementById("wishlistDrawer");
+      cancelClearWishlist();
+      if (open) {
+        renderWishlistDrawer();
+        drawer.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
+      } else {
+        drawer.classList.add("hidden");
+        if (document.getElementById("detailModal").classList.contains("hidden") &&
+            document.getElementById("envelopeOverlay").classList.contains("hidden")) {
+          document.body.classList.remove("overflow-hidden");
+        }
+      }
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById("wishlistContent");
+      const countLabel = document.getElementById("drawerCountLabel");
+      const copyBtn = document.getElementById("copyWishlistBtn");
+      const clearBtn = document.getElementById("clearWishlistBtn");
+
+      const savedEntries = Object.values(state.wishlist)
+        .map(entry => ({
+          ...entry,
+          item: EXPERIENCES.find(i => i.id === entry.id)
+        }))
+        .filter(entry => Boolean(entry.item));
+
+      const count = savedEntries.length;
+      countLabel.textContent = `${count} ${count === 1 ? "experience" : "experiences"} saved`;
+      copyBtn.disabled = count === 0;
+      clearBtn.disabled = count === 0;
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-12 h-12 rounded-full bg-ivory-200 text-burgundy-600 flex items-center justify-center mx-auto mb-3 font-serif text-xl font-bold">
+              ♡
+            </div>
+            <h3 class="font-display text-xl font-bold text-charcoal-900 mb-1">Your KC wishlist is empty</h3>
+            <p class="text-xs text-mutedslate leading-relaxed max-w-xs mx-auto">
+              Tap "Save Pick" on any food tour, workshop, show, or landmark that sounds fun—then copy and send your list to Ryan &amp; Emily!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const slotOptions = [
+        "Anytime / Flexible",
+        "Day 1 — Arrival & Evening",
+        "Day 2 — Full KC Adventure",
+        "Day 3 — Morning & Farewell"
+      ];
+
+      container.innerHTML = savedEntries.map(({ item, slot, note }) => `
+        <div class="bg-ivory-50 border border-ivory-300 rounded-xl p-4 shadow-2xs space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-burgundy-600">${item.category}</span>
+              <h4
+                onclick="toggleWishlistDrawer(false); openDetailModal(${item.id});"
+                class="font-display text-lg font-bold text-charcoal-900 hover:text-burgundy-600 cursor-pointer leading-snug"
+              >
+                ${item.title}
+              </h4>
+              <p class="text-xs text-mutedslate mt-0.5">${item.neighborhood} • ${item.duration}</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleWishlistItem(${item.id})"
+              class="text-mutedslate hover:text-burgundy-600 p-1 rounded-lg transition"
+              title="Remove pick"
+              aria-label="Remove ${item.title}"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-ivory-200">
+            <label class="text-[11px] font-semibold text-mutedslate">Trip Slot:</label>
+            <select
+              onchange="assignWishlistSlot(${item.id}, this.value)"
+              class="bg-white border border-ivory-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-burgundy-600/25"
+            >
+              ${slotOptions.map(opt => `
+                <option value="${opt}" ${slot === opt ? "selected" : ""}>${opt}</option>
+              `).join("")}
+            </select>
+          </div>
+
+          <div>
+            <input
+              type="text"
+              value="${(note || "").replace(/"/g, "&quot;")}"
+              oninput="updateWishlistNote(${item.id}, this.value)"
+              placeholder="Optional note (e.g., 'Definitely want to do the food tour!')"
+              class="w-full bg-white border border-ivory-200 rounded-lg px-2.5 py-1.5 text-xs text-charcoal-800 placeholder-mutedslate/60 focus:outline-none focus:border-burgundy-600"
+            />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function requestClearWishlist() {
+      document.getElementById("clearConfirmBar").classList.remove("hidden");
+    }
+
+    function cancelClearWishlist() {
+      document.getElementById("clearConfirmBar").classList.add("hidden");
+    }
+
+    function confirmClearWishlist() {
+      state.wishlist = {};
+      persistWishlist();
+      updateWishlistBadges();
+      renderCatalog();
+      renderWishlistDrawer();
+      cancelClearWishlist();
+      showToast("Wishlist cleared");
+    }
+
+    function copyWishlistToClipboard() {
+      const savedEntries = Object.values(state.wishlist)
+        .map(entry => ({
+          ...entry,
+          item: EXPERIENCES.find(i => i.id === entry.id)
+        }))
+        .filter(entry => Boolean(entry.item));
+
+      if (savedEntries.length === 0) return;
+
+      const slotOrder = [
+        "Day 1 — Arrival & Evening",
+        "Day 2 — Full KC Adventure",
+        "Day 3 — Morning & Farewell",
+        "Anytime / Flexible"
+      ];
+
+      let lines = [
+        "MOM & DAD'S KANSAS CITY GETAWAY WISHLIST",
+        "For Ryan & Emily • Flexible Dates",
+        "------------------------------------------------------------"
+      ];
+
+      slotOrder.forEach(slotKey => {
+        const group = savedEntries.filter(e => e.slot === slotKey);
+        if (group.length > 0) {
+          lines.push("");
+          lines.push(`${slotKey.toUpperCase()}:`);
+          group.forEach(({ item, note }) => {
+            const noteSuffix = note && note.trim() ? ` — Note: "${note.trim()}"` : "";
+            lines.push(`• ${item.title} (${item.neighborhood})${noteSuffix}`);
+          });
+        }
+      });
+
+      const formattedText = lines.join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = formattedText;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Wishlist copied! Ready to text or email Ryan & Emily.");
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2600);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("detailModal").classList.contains("hidden")) {
+          closeDetailModal();
+        } else if (!document.getElementById("wishlistDrawer").classList.contains("hidden")) {
+          toggleWishlistDrawer(false);
+        }
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Lock background scroll while initial envelope overlay is active
+      document.body.classList.add("overflow-hidden");
+
+      loadWishlist();
+      updateWishlistBadges();
+      renderCategoryTabs();
+      renderQuickVibes();
+      renderCatalog();
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+        renderCatalog();
+      });
+
+      document.getElementById("timingDropdown").addEventListener("change", (e) => {
+        state.selectedTiming = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById("areaDropdown").addEventListener("change", (e) => {
+        state.selectedArea = e.target.value;
+        renderCatalog();
+      });
+    });
+  </script>
+</body>
+</html>
